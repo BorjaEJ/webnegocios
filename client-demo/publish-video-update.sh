@@ -15,6 +15,7 @@ ssh "$server" "rm -rf '$staging' && mkdir -p '$staging'"
 scp \
   "$source_dir/page.tsx" \
   "$source_dir/motor-premium.html" \
+  "$source_dir/academia-idiomas.html" \
   "$source_dir/nutrition-page.tsx" \
   "$source_dir/nutrition-premium.html" \
   "$source_dir/admin-page.tsx" \
@@ -40,6 +41,7 @@ staging="/tmp/web-agency-video-update"
 install -d "$project/apps/web/app/nutricion" "$project/apps/web/public/videos" "$project/apps/web/public/images"
 install -m 0644 "$staging/page.tsx" "$project/apps/web/app/page.tsx"
 install -m 0644 "$staging/motor-premium.html" "$project/apps/web/public/motor-premium.html"
+install -m 0644 "$staging/academia-idiomas.html" "$project/apps/web/public/academia-idiomas.html"
 install -m 0644 "$staging/nutrition-page.tsx" "$project/apps/web/app/nutricion/page.tsx"
 install -m 0644 "$staging/nutrition-premium.html" "$project/apps/web/public/nutrition-premium.html"
 install -m 0644 "$staging/admin-page.tsx" "$project/apps/web/app/admin/page.tsx"

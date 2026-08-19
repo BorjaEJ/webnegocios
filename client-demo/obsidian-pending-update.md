@@ -1,5 +1,12 @@
 ## Pendiente de sincronizar con Obsidian
 
+## 2026-08-19 — Portfolio ampliado: academia de idiomas
+
+- Añadida la demo autónoma **Atelier Lingua**, dirigida a academias de idiomas con una dirección visual editorial en azul noche y coral.
+- Incluye configurador de reunión (nombre, color, clase de prueba y WhatsApp), selector de idioma, orientación de nivel de tres pasos y reserva de clase con confirmación.
+- El publicador aislado incorpora el recurso como `/academia-idiomas.html`, sin modificar Nginx, DNS, TLS ni servicios ajenos.
+- Se creó la rama compartida `develop` para centralizar el trabajo colaborativo; el push remoto queda pendiente de una sesión con resolución DNS/red disponible.
+
 ## 2026-08-18 — Dirección editorial premium aplicada
 
 - Sustituidos los héroes por dos recursos visuales propios, en lugar de material genérico.
