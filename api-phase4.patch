@@ -1,0 +1,122 @@
+diff --git a/apps/api/src/app.module.ts b/apps/api/src/app.module.ts
+index 44dc8e9..b872210 100644
+--- a/apps/api/src/app.module.ts
++++ b/apps/api/src/app.module.ts
+@@ -1,10 +1,12 @@
+ import { Module } from '@nestjs/common';
+-import { AppController } from './app.controller';
+-import { AppService } from './app.service';
++import { ConfigModule } from '@nestjs/config';
++import { HealthModule } from './health/health.module';
++import { PrismaModule } from './infrastructure/prisma/prisma.module';
+ 
+ @Module({
+-  imports: [],
+-  controllers: [AppController],
+-  providers: [AppService],
++  imports: [
++    ConfigModule.forRoot({ isGlobal: true, cache: true }),
++    PrismaModule,
++    HealthModule,
++  ],
+ })
+ export class AppModule {}
+diff --git a/apps/api/src/main.ts b/apps/api/src/main.ts
+index 65e1be6..7ca5b94 100644
+--- a/apps/api/src/main.ts
++++ b/apps/api/src/main.ts
+@@ -1,8 +1,22 @@
+ import { NestFactory } from '@nestjs/core';
++import { ValidationPipe } from '@nestjs/common';
++import helmet from 'helmet';
+ import { AppModule } from './app.module';
+ 
+ async function bootstrap() {
+   const app = await NestFactory.create(AppModule);
+-  await app.listen(process.env.PORT ?? 3000);
++  app.setGlobalPrefix('api/v1');
++  app.use(helmet());
++  app.enableCors({
++    origin: [process.env.APP_URL, process.env.ADMIN_URL].filter(Boolean),
++    credentials: true,
++  });
++  app.useGlobalPipes(
++    new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
++  );
++  app.enableShutdownHooks();
++  await app.listen(Number(process.env.PORT ?? 3001), '127.0.0.1');
+ }
+ void bootstrap();
+diff --git a/apps/api/src/infrastructure/prisma/prisma.module.ts b/apps/api/src/infrastructure/prisma/prisma.module.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/api/src/infrastructure/prisma/prisma.module.ts
+@@ -0,0 +1,9 @@
++import { Global, Module } from '@nestjs/common';
++import { PrismaService } from './prisma.service';
++
++@Global()
++@Module({ providers: [PrismaService], exports: [PrismaService] })
++export class PrismaModule {}
+diff --git a/apps/api/src/infrastructure/prisma/prisma.service.ts b/apps/api/src/infrastructure/prisma/prisma.service.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/api/src/infrastructure/prisma/prisma.service.ts
+@@ -0,0 +1,21 @@
++import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
++import { prisma } from '@platform/database';
++
++@Injectable()
++export class PrismaService implements OnModuleInit, OnModuleDestroy {
++  readonly client = prisma;
++
++  async onModuleInit(): Promise<void> {
++    await this.client.$connect();
++  }
++
++  async onModuleDestroy(): Promise<void> {
++    await this.client.$disconnect();
++  }
++
++  async checkConnection(): Promise<void> {
++    await this.client.$queryRawUnsafe('SELECT 1');
++  }
++}
+diff --git a/apps/api/src/health/health.controller.ts b/apps/api/src/health/health.controller.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/api/src/health/health.controller.ts
+@@ -0,0 +1,24 @@
++import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
++import { PrismaService } from '../infrastructure/prisma/prisma.service';
++
++@Controller('health')
++export class HealthController {
++  constructor(private readonly prisma: PrismaService) {}
++
++  @Get()
++  health() { return { status: 'ok' }; }
++
++  @Get('live')
++  live() { return { status: 'ok' }; }
++
++  @Get('ready')
++  async ready() {
++    try {
++      await this.prisma.checkConnection();
++      return { status: 'ok', database: 'up' };
++    } catch {
++      throw new ServiceUnavailableException({ status: 'error', database: 'down' });
++    }
++  }
++}
+diff --git a/apps/api/src/health/health.module.ts b/apps/api/src/health/health.module.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/api/src/health/health.module.ts
+@@ -0,0 +1,7 @@
++import { Module } from '@nestjs/common';
++import { HealthController } from './health.controller';
++
++@Module({ controllers: [HealthController] })
++export class HealthModule {}

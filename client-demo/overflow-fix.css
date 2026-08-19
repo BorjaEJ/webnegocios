@@ -1,0 +1,1 @@
+html:has(.film-site),body:has(.film-site){overflow-x:clip}

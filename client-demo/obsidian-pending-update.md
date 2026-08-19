@@ -1,0 +1,42 @@
+## Pendiente de sincronizar con Obsidian
+
+## 2026-08-18 — Dirección editorial premium aplicada
+
+- Sustituidos los héroes por dos recursos visuales propios, en lugar de material genérico.
+- Motor: especialista con portátil conectado junto a un deportivo premium, en una instalación de electrónica limpia y oscura; no representa chapa, pintura ni mecánica general.
+- Nutrición: dietista preparando un plato real en una cocina editorial clara y serena.
+- El movimiento de cámara y la luz son animación CSS sutil; no se presentan como vídeo real.
+- El publicador instala las imágenes en `public/images` y reconstruye solo el servicio aislado del proyecto en el puerto 3100.
+
+## 2026-08-18 — Configurador de reunión reforzado
+
+- La configuración de sector, nombre, color y módulos se guarda localmente antes de abrir la demo.
+- El panel permite copiar el enlace exacto de la demo configurada para compartirlo en una reunión.
+- Se corrige la cuadrícula de servicios: título, descripción y acción disponen de columnas propias; el diseño móvil apila el texto de forma legible.
+
+## 2026-08-18 — Captación demostrable
+
+- Solicitudes del simulador, reserva y guía nutricional se guardan como leads locales de la demo.
+- El panel muestra el detalle y momento de cada lead, permitiendo presentar el recorrido completo: visitante → conversión → seguimiento.
+- Esta capa es demostrativa y local al navegador; para producción debe sustituirse por almacenamiento seguro, consentimiento y una integración CRM/calendario real.
+
+## 2026-08-18 — Nueva demo de nutrición aprobada
+
+- La dirección interactiva y editorial de la demo autónoma de nutrición se aplica a la ruta pública `/nutricion`.
+- Incluye el panel configurable, guía por objetivos, orientación personalizada, calendario y WhatsApp; es una experiencia aislada para evitar regresiones visuales mientras se termina la integración completa de la plataforma.
+
+## 2026-08-18 — Nueva demo de taller aprobada
+
+- La demo interactiva de Estudio Motor se aplica a la ruta principal `/`.
+- Incluye control de identidad y color, módulos de reserva/WhatsApp, escáner por síntoma, propuesta técnica y agenda con confirmación.
+
+- Publicado y validado: los héroes usan vídeos locales en bucle, con póster de respaldo, reproducción silenciosa compatible con móvil y respeto por `prefers-reduced-motion`. Taller usa el clip del técnico de electrónica; nutrición, el de preparación de comida. El configurador incluye selector visual y valor hexadecimal del color. Verificado en URL publicada: vídeos reproduciéndose con estado `readyState=4`, sin desbordamiento a 1280 px ni a 390 px; ambas cabeceras móviles a una columna de 356 px. La configuración transmite nombre, color y módulos a la demo. Pendiente solo de sincronizar esta nota cuando se monte el SSD.
+
+- Actualización posterior: se reemplazó el vídeo de taller por `automotive-electronics-startup-v1.mp4`, un clip gratuito de instrumentación electrónica y arranque digital, alojado en el VPS. Se descartaron clips de chapa/pintura, mecánica general y montajes de varios vídeos. Pendiente de producto: un vídeo original de técnico programando ECU con portátil junto a un coche; requiere material propio o generador de vídeo, no disponible gratis en esta sesión.
+
+- Decisión visual del usuario: la cabecera definitiva del taller vuelve a la imagen cinematográfica de técnico programando el coche con portátil, por ser más fiel a calibración ECU. Se retiró el vídeo deportivo y se mantiene un desplazamiento de cámara suave sobre la imagen. Build y recursos HTTP 200 verificados. Commit: `5adc78f`.
+- Nutrición: el usuario eligió la imagen editorial de profesional preparando comida. Se retiró el clip de stock y se aplica una animación de cámara y luz sutil sobre esta imagen; no se presenta como vídeo real. Typecheck, build y rutas verificadas. Commit: `c26e4f7`.
+- Experiencia móvil: taller, nutrición y administración adaptados con diseño de una columna, navegación y CTA táctiles, campos de administración de tamaño adecuado y prevención de desbordamientos. Typecheck, build y HTTP 200 en las tres rutas verificados. Commit: `c878bf5`.
+- Corrección visual móvil: se detectó que selectores temáticos de escritorio ganaban especificidad y mantenían las cabeceras a dos columnas en móvil. Se forzó el apilado a una columna; nutrición muestra ahora imagen a ancho completo antes del texto. Verificado visualmente a 390×844 en demo de nutrición y administración, además de typecheck/build. Commit: `82acdce`.
+- Rediseño de producto, fase 1: navegación de demos simplificada a enlaces directos y se añadió un bloque de conversión que explica el recorrido de visitante a cita para ambos sectores. Typecheck, build y rutas motor/nutrición/admin HTTP 200 verificados. Commits: `2a4acbd`, `27c9f92`.
+- Configurador: los interruptores de simulador/guía, reserva y WhatsApp se conectaron con los módulos visibles de las demos. Build correcto y rutas motor/nutrición/admin HTTP 200. Commit: `15e7891`.
