@@ -1,5 +1,13 @@
 ## Pendiente de sincronizar con Obsidian
 
+## 2026-08-19 — Publicación del flujo estructurado de Adapta Aula
+
+- Publicada en el VPS la versión estructurada de Adapta Aula y su ruta `POST /api/adapta`; los ficheros remotos coinciden por SHA-256 con los locales.
+- Build de producción y TypeScript correctos. Verificadas desde la URL pública con HTTP 200 las rutas `/`, `/admin`, `/nutricion`, `/academia-idiomas.html` y `/adapta-aula.html`.
+- La llamada de generación con una entrada válida responde de forma segura con HTTP 503 porque `GROQ_API_KEY` todavía no está configurada en el proceso web. La generación real queda pendiente de añadir esa variable solo al entorno aislado de Web Agency Platform y repetir la prueba funcional.
+- Tras publicar siguen aislados: Web Agency Platform en `3100`, RadarAviso en `8002`, Inter-MAD en `127.0.0.1:8081/8082`, PostgreSQL del proyecto en `127.0.0.1:5432` y Nginx en `80/443/8080`; no se modificaron Nginx, DNS ni TLS.
+- El publicador espera ahora hasta 20 segundos a que el servicio esté listo y muestra el log si no arranca, evitando falsos fallos por el plazo fijo anterior de dos segundos.
+
 ## 2026-08-19 — Portfolio ampliado: academia de idiomas
 
 - Añadida la demo autónoma **Atelier Lingua**, dirigida a academias de idiomas con una dirección visual editorial en azul noche y coral.

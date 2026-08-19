@@ -72,7 +72,16 @@ if [ -n "$web_pid" ]; then
   kill -TERM "$web_pid" "$web_shell" "$web_pnpm" 2>/dev/null || true
 fi
 setsid env PORT=3100 HOSTNAME=0.0.0.0 pnpm --filter web start >/tmp/web-agency-web.log 2>&1 </dev/null &
-sleep 2
-curl --fail --silent --show-error http://127.0.0.1:3100/ >/dev/null
+for attempt in $(seq 1 20); do
+  if curl --fail --silent --show-error http://127.0.0.1:3100/ >/dev/null 2>&1; then
+    break
+  fi
+  if [ "$attempt" -eq 20 ]; then
+    tail -80 /tmp/web-agency-web.log >&2 || true
+    echo "El servicio web no respondió en el puerto 3100 tras 20 segundos." >&2
+    exit 1
+  fi
+  sleep 1
+done
 echo "Publicado y verificado: http://169.58.58.188:3100/"
 REMOTE
