@@ -14,6 +14,12 @@
 - El producto se presenta como demo: no afirma procesamiento IA real ni sustituye la revisión docente.
 - Se publica como recurso aislado `/adapta-aula.html` mediante el mismo publicador, sin tocar infraestructura ajena.
 
+## 2026-08-19 — Adapta Aula: motor real con Groq
+
+- Se prepara `POST /api/adapta` en la aplicación web: usa Groq solo desde el servidor, nunca desde el navegador.
+- Los PDF con texto se extraen en el navegador; los escaneados se convierten en hasta cinco páginas de imagen para OCR. La respuesta se etiqueta como borrador sujeto a revisión docente.
+- Variables requeridas en el proceso aislado de Web Agency Platform: `GROQ_API_KEY` y opcionalmente `GROQ_ADAPTA_MODEL`.
+
 ## 2026-08-18 — Dirección editorial premium aplicada
 
 - Sustituidos los héroes por dos recursos visuales propios, en lugar de material genérico.

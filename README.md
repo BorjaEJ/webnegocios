@@ -14,3 +14,14 @@ El despliegue de las demos en el VPS se ejecuta desde `client-demo/publish-video
 
 Tras publicar, la academia se podrá abrir en `http://169.58.58.188:3100/academia-idiomas.html`.
 La demo de adaptador educativo quedará disponible en `http://169.58.58.188:3100/adapta-aula.html`.
+
+### Motor real de Adapta Aula
+
+El publicador instala la ruta `POST /api/adapta`. En el VPS necesita estas variables solo en el entorno del servicio web:
+
+```text
+GROQ_API_KEY=...
+GROQ_ADAPTA_MODEL=qwen/qwen3.6-27b
+```
+
+El PDF se lee en el navegador y se transmite únicamente su texto extraído a la ruta del proyecto. Si es un PDF escaneado, se mandan como máximo cinco páginas convertidas a imagen para OCR. La clave de Groq nunca llega al navegador. La salida es un borrador que siempre debe revisarse antes de utilizarse con alumnado.
