@@ -40,6 +40,7 @@ export async function POST(request: Request) {
 
   const payload: Required<AdaptRequest> = {
     text: text || "Extrae y adapta el contenido pedagógico visible en las páginas adjuntas.",
+    images,
     profiles: Array.isArray(input.profiles) ? input.profiles.slice(0, 3) : [],
     stage: input.stage || "Primaria",
     intensity: input.intensity || "Apoyo moderado",
