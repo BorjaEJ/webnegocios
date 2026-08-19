@@ -7,6 +7,13 @@
 - El publicador aislado incorpora el recurso como `/academia-idiomas.html`, sin modificar Nginx, DNS, TLS ni servicios ajenos.
 - Se creó la rama compartida `develop` para centralizar el trabajo colaborativo; el push remoto queda pendiente de una sesión con resolución DNS/red disponible.
 
+## 2026-08-19 — Nuevo vertical: adaptación educativa
+
+- Se añade **Adapta Aula**, una demo propia de herramienta para adaptar materiales educativos al alumnado.
+- Flujo usable: selección de perfiles de apoyo, etapa, intensidad e idioma; carga o pegado de material; ficha resultante editable, lectura por voz, modo de tipografía accesible, copia e impresión/PDF.
+- El producto se presenta como demo: no afirma procesamiento IA real ni sustituye la revisión docente.
+- Se publica como recurso aislado `/adapta-aula.html` mediante el mismo publicador, sin tocar infraestructura ajena.
+
 ## 2026-08-18 — Dirección editorial premium aplicada
 
 - Sustituidos los héroes por dos recursos visuales propios, en lugar de material genérico.
