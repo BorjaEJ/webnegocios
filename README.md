@@ -25,3 +25,5 @@ GROQ_ADAPTA_MODEL=openai/gpt-oss-20b
 ```
 
 El PDF se lee en el navegador y se transmite únicamente su texto extraído a la ruta del proyecto. Si es un PDF escaneado, se mandan como máximo cinco páginas convertidas a imagen para OCR. La clave de Groq nunca llega al navegador. La salida es un borrador que siempre debe revisarse antes de utilizarse con alumnado.
+
+La experiencia publicada incluye ocho perfiles ACNEAE combinables de uno a tres, cinco etapas, tres intensidades, seis idiomas, PDF/foto/texto hasta 10 MB, conservación opcional de estructura, pictogramas ARASAAC, TTS completo y por bloque, OpenDyslexic, cuatro tamaños de texto, ficha editable con metadatos, preguntas y espacio de dibujo, impresión/PDF y contador local de tiempo recuperado.

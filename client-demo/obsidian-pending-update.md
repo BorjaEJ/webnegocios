@@ -1,5 +1,14 @@
 ## Pendiente de sincronizar con Obsidian
 
+## 2026-08-19 — Adapta Aula reconstruida como herramienta docente
+
+- Sustituida la demo inicial por un espacio de trabajo completo con identidad propia: configuración lateral, entrada documental, estado de generación y ficha editorial editable.
+- Cobertura funcional: ocho perfiles ACNEAE combinables hasta tres, cinco etapas, tres intensidades, seis idiomas, mantenimiento de estructura, PDF/foto/texto hasta 10 MB, autoría y área.
+- Resultado accesible: pictogramas ARASAAC inline, escucha total y por bloque, OpenDyslexic, cuatro tamaños de letra, metadatos de alumno, pregunta adicional, espacio de dibujo, copia e impresión/PDF.
+- Añadido contador local de fichas y minutos recuperados; no guarda datos del alumnado en el servidor. Se mantiene el aviso de revisión docente.
+- JavaScript validado con Node antes de publicar. Build Next.js y TypeScript correctos. Prueba real combinada TEA + dislexia: HTTP 200 con título, HTML adaptado, nota docente, puntos clave y preguntas.
+- Verificación pública HTTP 200 y contenido nuevo confirmado en `/adapta-aula.html`. Inter-MAD, RadarAviso, Nginx, DNS, TLS y PostgreSQL permanecen aislados y sin cambios.
+
 ## 2026-08-19 — Publicación del flujo estructurado de Adapta Aula
 
 - Publicada en el VPS la versión estructurada de Adapta Aula y su ruta `POST /api/adapta`; los ficheros remotos coinciden por SHA-256 con los locales.
