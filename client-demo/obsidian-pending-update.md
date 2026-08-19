@@ -4,7 +4,8 @@
 
 - Publicada en el VPS la versión estructurada de Adapta Aula y su ruta `POST /api/adapta`; los ficheros remotos coinciden por SHA-256 con los locales.
 - Build de producción y TypeScript correctos. Verificadas desde la URL pública con HTTP 200 las rutas `/`, `/admin`, `/nutricion`, `/academia-idiomas.html` y `/adapta-aula.html`.
-- La llamada de generación con una entrada válida responde de forma segura con HTTP 503 porque `GROQ_API_KEY` todavía no está configurada en el proceso web. La generación real queda pendiente de añadir esa variable solo al entorno aislado de Web Agency Platform y repetir la prueba funcional.
+- Configuración completada después de la publicación: Web Agency Platform reutiliza, con autorización, la credencial Groq de RadarAviso desde su propio `apps/web/.env.local` con permisos `600`; la clave no se expone al navegador ni se duplicó en el `.env` raíz.
+- `GROQ_ADAPTA_MODEL` queda fijado a `openai/gpt-oss-20b`: el modelo anterior aceptaba peticiones mínimas pero agotaba el tiempo operativo con la adaptación completa. La prueba funcional publicada devuelve HTTP 200 con título, HTML adaptado, nota docente, puntos clave y preguntas.
 - Tras publicar siguen aislados: Web Agency Platform en `3100`, RadarAviso en `8002`, Inter-MAD en `127.0.0.1:8081/8082`, PostgreSQL del proyecto en `127.0.0.1:5432` y Nginx en `80/443/8080`; no se modificaron Nginx, DNS ni TLS.
 - El publicador espera ahora hasta 20 segundos a que el servicio esté listo y muestra el log si no arranca, evitando falsos fallos por el plazo fijo anterior de dos segundos.
 

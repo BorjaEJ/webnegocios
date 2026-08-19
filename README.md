@@ -21,7 +21,7 @@ El publicador instala la ruta `POST /api/adapta`. En el VPS necesita estas varia
 
 ```text
 GROQ_API_KEY=...
-GROQ_ADAPTA_MODEL=qwen/qwen3.6-27b
+GROQ_ADAPTA_MODEL=openai/gpt-oss-20b
 ```
 
 El PDF se lee en el navegador y se transmite únicamente su texto extraído a la ruta del proyecto. Si es un PDF escaneado, se mandan como máximo cinco páginas convertidas a imagen para OCR. La clave de Groq nunca llega al navegador. La salida es un borrador que siempre debe revisarse antes de utilizarse con alumnado.
