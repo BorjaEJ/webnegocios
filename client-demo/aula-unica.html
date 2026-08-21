@@ -1,0 +1,674 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aula Única — Raquel González, Maestra de PT</title><meta name="theme-color" content="#285943"><meta name="description" content="Educación inclusiva y necesidades ACNEAE con Raquel González, Maestra de Primaria con mención en Pedagogía Terapéutica."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Aula Única"><link rel="manifest" href="/adapta-manifest.json"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" href="/images/icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #fbfaf5;
+    --bg-alt: #e2ece3;
+    --surface: #fbfaf5;
+    --surface-strong: #285943;
+    --text: #173027;
+    --text-muted: #62736b;
+    --text-on-strong: #fbfaf5;
+    --text-on-strong-muted: #cae0d0;
+    --border: #d6ddd7;
+    --border-on-strong: #4a7361;
+    --accent: #285943;
+    --accent-hover: #173027;
+    --accent-2: #e8795f;
+    --accent-2-strong: #c85f47;
+    --highlight: #dff06a;
+    --highlight-ink: #1e4634;
+    --shadow: rgba(23, 48, 39, 0.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #10201a; --bg-alt: #16281f; --surface: #182a22; --surface-strong: #0d1c15;
+      --text: #f2f5ee; --text-muted: #9db3a8; --text-on-strong: #f6f7ef; --text-on-strong-muted: #b9d4c2;
+      --border: #2c4438; --border-on-strong: #3a5c4a; --accent: #7fd9a8; --accent-hover: #9ee8bd;
+      --accent-2: #f0977c; --accent-2-strong: #f7b39d; --highlight: #dff06a; --highlight-ink: #173027;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #10201a; --bg-alt: #16281f; --surface: #182a22; --surface-strong: #0d1c15;
+    --text: #f2f5ee; --text-muted: #9db3a8; --text-on-strong: #f6f7ef; --text-on-strong-muted: #b9d4c2;
+    --border: #2c4438; --border-on-strong: #3a5c4a; --accent: #7fd9a8; --accent-hover: #9ee8bd;
+    --accent-2: #f0977c; --accent-2-strong: #f7b39d; --highlight: #dff06a; --highlight-ink: #173027;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--text); font-family:'DM Sans',system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;margin:0;text-wrap:balance;}
+  em{color:var(--accent-2-strong);font-style:italic;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{color:var(--accent-hover);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:4px;}
+  p{text-wrap:pretty;}
+  .mono{font-family:'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 26px;
+    font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;cursor:pointer;
+    border:1.5px solid transparent;transition:background .15s ease, border-color .15s ease, color .15s ease;}
+  .btn-primary{background:var(--accent);color:var(--bg);}
+  .btn-primary:hover{background:var(--accent-hover);color:var(--bg);}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-highlight{background:var(--highlight);color:var(--highlight-ink);}
+  .btn-highlight:hover{filter:brightness(1.05);}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--accent);font-weight:700;}
+  .eyebrow::before{content:'';width:16px;height:1.5px;background:var(--accent-2);display:block;flex:none;}
+  .carousel::-webkit-scrollbar{display:none;}
+  #casosFiltros::-webkit-scrollbar{display:none;}
+  .caso-filtro:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 14px 40px -20px var(--shadow);}
+  .badge{font-family:'DM Mono',monospace;font-size:11px;background:var(--highlight);color:var(--highlight-ink);
+    padding:6px 13px;border-radius:999px;font-weight:700;letter-spacing:.02em;}
+  .grid-3{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:20px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:18px;}
+  .row{display:flex;gap:64px;align-items:center;}
+  @media (max-width: 900px){
+    .grid-3{grid-template-columns:1fr;}
+    .grid-4{grid-template-columns:repeat(2, minmax(0, 1fr));}
+    .row{flex-direction:column;align-items:flex-start;}
+    .nav-links{display:none !important;}
+    .wrap{padding:0 20px;}
+    h1{font-size:38px !important;}
+    .header-btn{padding:8px 12px !important;font-size:12.5px !important;}
+    .no-mobile{display:none !important;}
+  }
+  @media (max-width: 420px){
+    .header-btn-label{display:none;}
+  }
+</style></head>
+<body>
+<div style="background:var(--bg);">
+
+  <header style="position:sticky;top:0;z-index:20;background:color-mix(in oklch, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top);">
+    <div class="wrap" style="height:76px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:38px;height:38px;border-radius:11px;background:var(--surface-strong);display:flex;align-items:center;justify-content:center;flex:none;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19V7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="var(--highlight)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <span style="font-family:'Fraunces',serif;font-size:22px;">Aula Única</span>
+      </div>
+      <nav class="nav-links" style="display:flex;align-items:center;gap:34px;font-size:14px;font-weight:600;">
+        <a href="#necesidades" style="color:var(--text);">Necesidades</a>
+        <a href="#recursos" style="color:var(--text);">Recursos</a>
+        <a href="#profesores" style="color:var(--text);">Para profesores</a>
+        <a href="#raquel" style="color:var(--text);">Sobre Raquel</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="/area-cliente.html" class="btn btn-ghost header-btn" id="accederLink" style="padding:11px 18px;font-size:14px;"><span id="accederIcon">👤</span> <span class="header-btn-label" id="accederLabel">Acceder</span></a>
+        <a href="#contacto" class="btn btn-primary header-btn" style="padding:11px 20px;font-size:14px;">Contactar</a>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding:88px 0 100px;">
+    <div class="wrap row">
+      <div style="flex:1.15;">
+        <span class="eyebrow mono">Educación inclusiva · Pedagogía terapéutica</span>
+        <h1 style="font-size:clamp(38px,4.8vw,60px);line-height:1.06;margin:20px 0 26px;max-width:640px;">Cada discente aprende a su manera. <em>Que nadie se quede fuera.</em></h1>
+        <p style="font-size:18px;line-height:1.65;color:var(--text-muted);max-width:520px;margin:0 0 34px;">
+          Soy Raquel González, maestra de Primaria con mención en Pedagogía Terapéutica. Te ayudo a entender y acompañar de verdad las necesidades de tu discente o de tu hijo o hija — con recursos pensados desde el aula, no desde una plantilla.
+        </p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="#necesidades" class="btn btn-primary">Cómo te acompaño</a>
+          <a href="#contacto" class="btn btn-ghost">Contactar</a>
+        </div>
+      </div>
+      <div style="flex:0.85;display:flex;justify-content:center;width:100%;">
+        <div style="position:relative;width:100%;max-width:340px;">
+          <div style="position:absolute;inset:14px -14px -14px 14px;background:var(--bg-alt);border-radius:28px;"></div>
+          <div class="card" style="position:relative;padding:30px;text-align:center;">
+            <div style="width:104px;height:104px;border-radius:50%;background:var(--surface-strong);color:var(--highlight);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Fraunces',serif;font-size:38px;">RG</div>
+            <div style="font-family:'Fraunces',serif;font-size:24px;margin-bottom:12px;">Raquel González</div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+              <span class="badge">Maestra de Primaria</span>
+              <span class="badge">Mención en Pedagogía Terapéutica</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 0 88px;">
+    <div class="wrap">
+      <div class="carousel" id="carousel" style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;">
+
+        <div class="carousel-slide" style="flex:0 0 auto;width:min(82vw,460px);scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -22px var(--shadow);">
+          <img src="/images/aula-clase.jpg" alt="Aula de apoyo con materiales de pedagogía terapéutica" style="display:block;width:100%;height:clamp(260px,38vw,420px);object-fit:cover;">
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg, rgba(23,48,39,.75) 0%, rgba(23,48,39,.15) 45%, rgba(23,48,39,0) 65%);"></div>
+          <div style="position:absolute;left:22px;bottom:20px;right:22px;">
+            <span class="eyebrow mono" style="color:var(--highlight);">Así se trabaja</span>
+            <div style="font-family:'Fraunces',serif;color:#fbfaf5;font-size:clamp(18px,2.4vw,23px);margin-top:6px;">Materiales pensados, tiempo dedicado.</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide" style="flex:0 0 auto;width:min(82vw,460px);scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -22px var(--shadow);">
+          <img src="/images/sesion-individual.jpg" alt="Sesión individual de apoyo" style="display:block;width:100%;height:clamp(260px,38vw,420px);object-fit:cover;">
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg, rgba(23,48,39,.75) 0%, rgba(23,48,39,.15) 45%, rgba(23,48,39,0) 65%);"></div>
+          <div style="position:absolute;left:22px;bottom:20px;right:22px;">
+            <span class="eyebrow mono" style="color:var(--highlight);">Sesiones individuales</span>
+            <div style="font-family:'Fraunces',serif;color:#fbfaf5;font-size:clamp(18px,2.4vw,23px);margin-top:6px;">Cada sesión, un plan distinto.</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide" style="flex:0 0 auto;width:min(82vw,460px);scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -22px var(--shadow);">
+          <img src="/images/reunion-familia.jpg" alt="Reunión con una familia" style="display:block;width:100%;height:clamp(260px,38vw,420px);object-fit:cover;">
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg, rgba(23,48,39,.75) 0%, rgba(23,48,39,.15) 45%, rgba(23,48,39,0) 65%);"></div>
+          <div style="position:absolute;left:22px;bottom:20px;right:22px;">
+            <span class="eyebrow mono" style="color:var(--highlight);">Con las familias</span>
+            <div style="font-family:'Fraunces',serif;color:#fbfaf5;font-size:clamp(18px,2.4vw,23px);margin-top:6px;">Contigo, no solo con tu hijo o hija.</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide" style="flex:0 0 auto;width:min(82vw,460px);scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -22px var(--shadow);">
+          <img src="/images/lectoescritura.jpg" alt="Trabajo de lectoescritura" style="display:block;width:100%;height:clamp(260px,38vw,420px);object-fit:cover;">
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg, rgba(23,48,39,.75) 0%, rgba(23,48,39,.15) 45%, rgba(23,48,39,0) 65%);"></div>
+          <div style="position:absolute;left:22px;bottom:20px;right:22px;">
+            <span class="eyebrow mono" style="color:var(--highlight);">Lectoescritura</span>
+            <div style="font-family:'Fraunces',serif;color:#fbfaf5;font-size:clamp(18px,2.4vw,23px);margin-top:6px;">Leer sin miedo, a su ritmo.</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide" style="flex:0 0 auto;width:min(82vw,460px);scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -22px var(--shadow);">
+          <img src="/images/matematicas.jpg" alt="Matemáticas manipulativas" style="display:block;width:100%;height:clamp(260px,38vw,420px);object-fit:cover;">
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg, rgba(23,48,39,.75) 0%, rgba(23,48,39,.15) 45%, rgba(23,48,39,0) 65%);"></div>
+          <div style="position:absolute;left:22px;bottom:20px;right:22px;">
+            <span class="eyebrow mono" style="color:var(--highlight);">Matemáticas manipulativas</span>
+            <div style="font-family:'Fraunces',serif;color:#fbfaf5;font-size:clamp(18px,2.4vw,23px);margin-top:6px;">Los números, de forma visual.</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="no-mobile" style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button onclick="document.getElementById('carousel').scrollBy({left:-480,behavior:'smooth'})" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);cursor:pointer;color:var(--text);">←</button>
+        <button onclick="document.getElementById('carousel').scrollBy({left:480,behavior:'smooth'})" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);cursor:pointer;color:var(--text);">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="necesidades" style="padding:80px 0;background:var(--bg-alt);">
+    <div class="wrap">
+      <div style="max-width:600px;margin-bottom:48px;">
+        <span class="eyebrow mono">A quién acompaño</span>
+        <h2 style="font-size:38px;margin:16px 0 14px;">Necesidades reales, no un diagnóstico en un cajón.</h2>
+        <p style="font-size:16px;line-height:1.65;color:var(--text-muted);">Detrás de cada sigla hay un niño o una niña, con su ritmo y su forma de mirar el mundo. Esto es en lo que trabajo con cada perfil.</p>
+      </div>
+      <div class="grid-4">
+
+        <div class="card" style="padding:22px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="margin-bottom:14px;"><path d="M12 3v3M21 12h-3M12 21v-3M3 12h3M7 7l2 2M17 7l-2 2M17 17l-2-2M7 17l2-2" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="var(--accent-2)" stroke-width="1.6"/></svg>
+          <div style="font-weight:800;margin-bottom:6px;">TEA</div>
+          <p style="font-size:13.5px;line-height:1.55;color:var(--text-muted);margin:0;">Comunicación y rutinas claras, sin perder su curiosidad por el mundo.</p>
+        </div>
+
+        <div class="card" style="padding:22px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="margin-bottom:14px;"><path d="M4 5h16v11H9l-4 4V5Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <div style="font-weight:800;margin-bottom:6px;">TDL</div>
+          <p style="font-size:13.5px;line-height:1.55;color:var(--text-muted);margin:0;">Palabras que llegan a su ritmo — apoyo para expresar lo que ya piensan.</p>
+        </div>
+
+        <div class="card" style="padding:22px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="margin-bottom:14px;"><path d="M12 21c-4-2-7-5-7-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 4-3 7-7 9-1.5.8-2.5.8-4 0Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <div style="font-weight:800;margin-bottom:6px;">D. intelectual</div>
+          <p style="font-size:13.5px;line-height:1.55;color:var(--text-muted);margin:0;">Aprendizajes con sentido, paso a paso, celebrando cada logro.</p>
+        </div>
+
+        <div class="card" style="padding:22px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="margin-bottom:14px;"><path d="M12 3l2.6 5.6L21 9.3l-4.5 4.2L17.6 21 12 17.8 6.4 21l1.1-7.5L3 9.3l6.4-.7L12 3Z" stroke="var(--accent-2)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <div style="font-weight:800;margin-bottom:6px;">AACC</div>
+          <p style="font-size:13.5px;line-height:1.55;color:var(--text-muted);margin:0;">Retos que no aburran ni presionen — enriquecer sin acelerar de más.</p>
+        </div>
+
+        <div class="card" style="padding:22px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="margin-bottom:14px;"><path d="M4 19.5V6a1 1 0 0 1 1-1h6v15H5a1 1 0 0 1-1-.5Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 19.5V6a1 1 0 0 0-1-1h-6v15h6a1 1 0 0 0 1-.5Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <div style="font-weight:800;margin-bottom:6px;">Dislexia</div>
+          <p style="font-size:13.5px;line-height:1.55;color:var(--text-muted);margin:0;">Leer sin miedo: materiales pensados para que el esfuerzo se note menos.</p>
+        </div>
+
+        <div class="card" style="padding:22px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="margin-bottom:14px;"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="var(--accent)" stroke-width="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="var(--accent)" stroke-width="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="var(--accent)" stroke-width="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.5" stroke="var(--accent)" stroke-width="1.6"/></svg>
+          <div style="font-weight:800;margin-bottom:6px;">Discalculia</div>
+          <p style="font-size:13.5px;line-height:1.55;color:var(--text-muted);margin:0;">Los números explicados de forma visual, sin ansiedad de por medio.</p>
+        </div>
+
+        <div class="card" style="padding:22px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="margin-bottom:14px;"><path d="M13 3 4 14h6l-1 7 9-11h-6l1-7Z" stroke="var(--accent-2)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <div style="font-weight:800;margin-bottom:6px;">TDA / TDAH</div>
+          <p style="font-size:13.5px;line-height:1.55;color:var(--text-muted);margin:0;">El foco y el movimiento como aliados, no como un problema a corregir.</p>
+        </div>
+
+        <div class="card" style="padding:22px;background:var(--surface-strong);border-color:var(--surface-strong);display:flex;flex-direction:column;justify-content:center;">
+          <p style="font-size:13.5px;line-height:1.55;color:var(--text-on-strong-muted);margin:0 0 10px;">¿Combina varios perfiles? Es lo más habitual — y se puede trabajar así.</p>
+          <a href="#contacto" style="color:var(--highlight);font-weight:700;font-size:13.5px;">Hablemos de tu caso →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="casos" style="padding:88px 0;display:none;">
+    <div class="wrap">
+      <div style="max-width:640px;margin-bottom:40px;">
+        <span class="eyebrow mono">Cómo se traduce en la práctica</span>
+        <h2 style="font-size:38px;margin:16px 0 14px;">Casos prácticos de intervención</h2>
+        <p style="font-size:16px;line-height:1.65;color:var(--text-muted);margin:0;">Cada niño o niña aprende de una manera diferente. Estos ejemplos muestran cómo podemos detectar una necesidad, establecer objetivos concretos, seleccionar estrategias y acompañar su evolución mediante una intervención individualizada.</p>
+      </div>
+
+      <div id="casosFiltros" role="group" aria-label="Filtrar casos por necesidad" style="display:flex;gap:9px;overflow-x:auto;padding-bottom:10px;margin-bottom:26px;scrollbar-width:none;"></div>
+
+      <div id="casosGrid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <section id="recursos" style="padding:88px 0;">
+    <div class="wrap">
+      <div style="max-width:600px;margin-bottom:48px;">
+        <span class="eyebrow mono">Cómo te acompaño</span>
+        <h2 style="font-size:38px;margin:16px 0 14px;">Recursos pensados desde el aula</h2>
+        <p style="font-size:16px;line-height:1.65;color:var(--text-muted);">Nada de fórmulas genéricas. Cada recurso nace de lo que de verdad funciona con un grupo real.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="padding:28px;">
+          <div style="width:44px;height:44px;border-radius:12px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4.5-2.7-8-6.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.5-3.5 8.3-8 11Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 style="font-size:21px;margin-bottom:8px;">Sesiones y orientación</h3>
+          <p style="font-size:14px;line-height:1.6;color:var(--text-muted);">Acompañamiento directo a familias y docentes: entender el perfil, ajustar expectativas y decidir los siguientes pasos juntos.</p>
+        </div>
+
+        <div class="card" style="padding:28px;">
+          <div style="width:44px;height:44px;border-radius:12px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16l-7-3-7 3V4Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 style="font-size:21px;margin-bottom:8px;">Guías y recursos</h3>
+          <p style="font-size:14px;line-height:1.6;color:var(--text-muted);">Materiales descargables probados en aula real: rutinas visuales, fichas de apoyo, pautas por perfil.</p>
+        </div>
+
+        <div class="card" style="padding:28px;border-color:var(--highlight);">
+          <div style="width:44px;height:44px;border-radius:12px;background:var(--highlight);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4-2-7-5-7-9V6l7-3 7 3v6c0 4-3 7-7 9Z" stroke="var(--highlight-ink)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 style="font-size:21px;margin-bottom:8px;">Área de cliente</h3>
+          <p style="font-size:14px;line-height:1.6;color:var(--text-muted);margin:0 0 14px;">Si ya trabajamos juntas, aquí ves lo que se ha hecho en cada sesión con tu hijo o hija y las pautas para seguir trabajando en casa día a día.</p>
+          <a href="/area-cliente.html" style="font-weight:700;font-size:13.5px;">Entrar en el área de cliente →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="profesores" style="padding:88px 0;background:var(--bg-alt);">
+    <div class="wrap row">
+      <div style="flex:1;">
+        <span class="eyebrow mono">Para docentes</span>
+        <h2 style="font-size:36px;margin:16px 0 14px;">Un modelo pensado desde el aula, no desde un laboratorio</h2>
+        <p style="font-size:16px;line-height:1.65;color:var(--text-muted);max-width:480px;margin:0 0 14px;">
+          Estoy preparando un modelo para adaptar cualquier material escolar a las necesidades de cada discente en minutos, basado en mi experiencia real como maestra de Primaria y Pedagogía Terapéutica, y en las carencias que he visto de primera mano en las aulas.
+        </p>
+        <p style="font-size:16px;line-height:1.65;color:var(--text-muted);max-width:480px;margin:0 0 24px;">
+          Podrás subir un documento o pegar el texto, elegir el perfil ACNEAE y recibir una ficha accesible y editable, lista para revisar y usar en clase.
+        </p>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span class="badge">Disponible próximamente</span>
+          <a href="#contacto" class="btn btn-ghost">Avísame cuando esté lista</a>
+        </div>
+      </div>
+      <div class="card" style="flex:1;padding:28px;width:100%;">
+        <span class="badge">Ocho perfiles ACNEAE</span>
+        <h3 style="font-size:19px;margin:14px 0 10px;">Lo que el aula lleva tiempo pidiendo</h3>
+        <p style="font-size:14px;line-height:1.6;color:var(--text-muted);margin:0">No es una plantilla genérica: nace de años viendo, sesión tras sesión, qué le falta a cada material para llegar de verdad a un discente con TEA, dislexia, discalculia o TDAH.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="raquel" style="padding:88px 0;background:var(--surface-strong);color:var(--text-on-strong);">
+    <div class="wrap">
+      <div style="max-width:640px;">
+        <span class="eyebrow mono" style="color:var(--highlight);">Sobre mí</span>
+        <h2 style="font-size:36px;color:var(--text-on-strong);margin:16px 0 20px;">Raquel González</h2>
+        <p style="font-size:17px;line-height:1.7;color:var(--text-on-strong-muted);margin:0 0 18px;">
+          Mi paso por el aula me ha enseñado que cada niño o niña necesita algo distinto — y que ese "algo distinto" casi nunca cabe en una ficha genérica. Por eso trabajo perfil a perfil, caso a caso, sin recetas de plantilla.
+        </p>
+        <p style="font-size:17px;line-height:1.7;color:var(--text-on-strong-muted);margin:0 0 18px;">
+          Soy una apasionada de cómo funciona el cerebro de los niños y las niñas: cada método que utilizo está basado en estudios científicos, no en intuición ni en modas pasajeras.
+        </p>
+        <p style="font-size:17px;line-height:1.7;color:var(--text-on-strong-muted);margin:0 0 26px;">
+          No sustituyo el criterio profesional de cada docente: lo acompaño, con herramientas y materiales que ya han pasado por un aula real.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <span class="badge">Maestra de Primaria</span>
+          <span class="badge">Mención en Pedagogía Terapéutica</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="padding:88px 0;background:var(--bg-alt);">
+    <div class="wrap row">
+      <div style="flex:1;">
+        <span class="eyebrow mono">Hablemos</span>
+        <h2 style="font-size:38px;margin:16px 0 14px;">Cuéntame el caso de tu hijo o hija</h2>
+        <p style="font-size:16px;line-height:1.65;color:var(--text-muted);max-width:480px;margin:0 0 24px;">
+          Cada niño o niña es distinto, así que lo primero es conocer tu situación. Escríbeme y te cuento cómo puedo ayudarte, sin compromiso.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <a href="https://wa.me/34650137656?text=Hola%20Raquel%2C%20me%20gustar%C3%ADa%20saber%20m%C3%A1s" style="display:inline-flex;align-items:center;gap:10px;font-weight:700;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 9c0 4 2.5 6.5 6.5 6.5.6 0 1-.5.9-1.1l-.3-1.4a.9.9 0 0 0-.9-.7l-1.5.2a5 5 0 0 1-2.7-2.7l.2-1.5a.9.9 0 0 0-.7-.9L8.6 7.1c-.6 0-1 .4-1 1Z" fill="var(--accent)"/></svg>
+            650 13 76 56 — por WhatsApp
+          </a>
+          <a href="mailto:raquelgonzalez@aulaunica.es" style="display:inline-flex;align-items:center;gap:10px;font-weight:700;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/><path d="m4.5 6.5 7.5 6 7.5-6" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            raquelgonzalez@aulaunica.es
+          </a>
+        </div>
+      </div>
+      <div class="card" style="flex:1;padding:30px;width:100%;">
+        <div class="field" style="margin-bottom:14px;"><label style="display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Tu nombre</label><input id="cName" type="text" placeholder="Tu nombre" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:16px;font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--text);"></div>
+        <div class="field" style="margin-bottom:14px;"><label style="display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Email o teléfono</label><input id="cContact" type="text" placeholder="Cómo te contesto" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:16px;font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--text);"></div>
+        <div class="field" style="margin-bottom:18px;"><label style="display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Cuéntame un poco tu caso</label><textarea id="cMessage" rows="4" placeholder="Edad, necesidad o lo que veas importante…" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:16px;font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--text);resize:vertical;"></textarea></div>
+        <button id="contactSend" class="btn btn-primary" style="width:100%;justify-content:center;">Enviar consulta</button>
+        <p id="contactMsg" style="font-size:13px;color:var(--text-muted);margin:12px 0 0;"></p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function(){
+      var btn = document.getElementById('contactSend');
+      if (!btn) return;
+      btn.addEventListener('click', function(){
+        var name = document.getElementById('cName').value.trim();
+        var contact = document.getElementById('cContact').value.trim();
+        var message = document.getElementById('cMessage').value.trim();
+        var msgEl = document.getElementById('contactMsg');
+        if (!name || !contact || !message) { msgEl.textContent = 'Rellena tu nombre, un contacto y el mensaje.'; return; }
+        btn.textContent = 'Enviando…'; btn.disabled = true;
+        fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, contact: contact, message: message }) })
+          .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+          .then(function(res){
+            if (!res.ok) { msgEl.textContent = res.d.error || 'No se pudo enviar, prueba por WhatsApp.'; return; }
+            msgEl.textContent = 'Mensaje enviado. Te contesto en cuanto pueda.';
+            document.getElementById('cName').value = '';
+            document.getElementById('cContact').value = '';
+            document.getElementById('cMessage').value = '';
+          })
+          .catch(function(){ msgEl.textContent = 'No se pudo enviar, prueba por WhatsApp.'; })
+          .finally(function(){ btn.textContent = 'Enviar consulta'; btn.disabled = false; });
+      });
+    })();
+    (function(){
+      // Datos de los casos, separados del renderizado — añadir un caso nuevo es añadir un objeto aquí.
+      var CASOS = [
+        { id:'lucas', name:'Lucas', age:8, grade:'3º de Primaria', category:'tea', need:'TEA',
+          summary:'Anticipación de cambios, situaciones sociales y gestión de la frustración.',
+          observed:'Dificultades relacionadas con la anticipación de cambios, las situaciones sociales y la gestión de la frustración.',
+          goal:'Ganar seguridad ante los cambios de rutina y ampliar sus recursos para gestionar la frustración.',
+          focus:'Anticipación, comunicación social y autorregulación.',
+          how:['Agenda visual','Anticipación de cambios','Historias sociales','Fragmentación de tareas','Estrategias de regulación'],
+          evolution:'Mayor autonomía en las rutinas y reducción progresiva de las respuestas de rechazo ante determinados cambios.' },
+        { id:'daniela', name:'Daniela', age:9, grade:'4º de Primaria', category:'atencion', need:'Atención y funciones ejecutivas',
+          summary:'Mantener la atención, organizarse y finalizar las tareas.',
+          observed:'Dificultades para mantener la atención, organizarse y finalizar las tareas.',
+          goal:'Aumentar el tiempo de trabajo autónomo y la capacidad de organizarse ante una tarea.',
+          focus:'Organización, autoinstrucciones y finalización de tareas.',
+          how:['Autoinstrucciones','Temporizador visual','Checklist','Tareas divididas en pequeños pasos','Refuerzo positivo'],
+          evolution:'Aumento progresivo del tiempo de trabajo autónomo y mayor número de actividades finalizadas.' },
+        { id:'hugo', name:'Hugo', age:5, grade:'Infantil 5 años', category:'desarrollo', need:'Retraso madurativo',
+          summary:'Lenguaje, autonomía y adquisición de aprendizajes básicos.',
+          observed:'Necesidades relacionadas con el lenguaje, la autonomía y la adquisición de aprendizajes básicos.',
+          goal:'Afianzar la comprensión de instrucciones sencillas y ganar autonomía en el día a día.',
+          focus:'Lenguaje funcional, autonomía y aprendizajes básicos.',
+          how:['Juego estructurado','Actividades manipulativas','Clasificación y seriación','Vocabulario funcional','Rutinas de autonomía'],
+          evolution:'Mejora en la comprensión de instrucciones y mayor participación autónoma.' },
+        { id:'mateo', name:'Mateo', age:7, grade:'2º de Primaria', category:'lectoescritura', need:'Lectoescritura',
+          summary:'Conciencia fonológica, asociación grafema-fonema y fluidez lectora.',
+          observed:'Dificultades en conciencia fonológica, asociación grafema-fonema y fluidez lectora.',
+          goal:'Ganar precisión y soltura en la lectura, reduciendo el esfuerzo que le supone.',
+          focus:'Conciencia fonológica y fluidez lectora.',
+          how:['Juegos fonológicos','Lectura graduada y repetida','Formación de palabras','Trabajo silábico','Pequeños dictados'],
+          evolution:'Reducción de omisiones y sustituciones, y mejora progresiva de la fluidez lectora.' },
+        { id:'carla', name:'Carla', age:6, grade:'1º de Primaria', category:'lenguaje', need:'Lenguaje y comunicación',
+          summary:'Construir frases, organizar el discurso y expresar sus necesidades.',
+          observed:'Dificultades para construir frases, organizar el discurso y expresar determinadas necesidades.',
+          goal:'Ampliar sus frases y ganar seguridad al comunicarse con los demás.',
+          focus:'Estructura del lenguaje y comunicación funcional.',
+          how:['Apoyos visuales','Modelado lingüístico','Expansión de enunciados','Secuencias temporales','Descripción de imágenes'],
+          evolution:'Producción de frases más completas y mejora de los intercambios comunicativos.' },
+        { id:'alvaro', name:'Álvaro', age:10, grade:'5º de Primaria', category:'desarrollo', need:'Discapacidad intelectual',
+          summary:'Adaptar los aprendizajes y priorizar su funcionalidad.',
+          observed:'Necesidad de adaptar los aprendizajes y priorizar su funcionalidad para el día a día.',
+          goal:'Que los aprendizajes le sirvan de verdad en situaciones cotidianas.',
+          focus:'Aprendizajes funcionales y autonomía.',
+          how:['Matemáticas funcionales','Manejo del dinero','Horarios','Lectura funcional','Materiales manipulativos'],
+          evolution:'Mayor capacidad para utilizar los aprendizajes adquiridos en situaciones cotidianas.' },
+        { id:'sofia', name:'Sofía', age:8, grade:'3º de Primaria', category:'sensorial', need:'Discapacidad auditiva',
+          summary:'Acceder a la información oral y seguir conversaciones en grupo.',
+          observed:'Dificultades para acceder a parte de la información oral y seguir determinadas conversaciones grupales.',
+          goal:'Que pueda seguir y participar en las actividades de aula en igualdad de condiciones.',
+          focus:'Acceso a la información oral y participación en grupo.',
+          how:['Apoyos visuales','Instrucciones escritas','Ubicación adecuada en el aula','Anticipación de vocabulario','Comprobación de comprensión'],
+          evolution:'Mayor participación y autonomía para seguir las actividades.' },
+        { id:'martin', name:'Martín', age:9, grade:'4º de Primaria', category:'sensorial', need:'Discapacidad visual',
+          summary:'Barreras de acceso a materiales escritos y visuales.',
+          observed:'Barreras de acceso relacionadas con determinados materiales escritos y visuales.',
+          goal:'Que pueda acceder a los materiales y actividades de forma autónoma.',
+          focus:'Accesibilidad de materiales y autonomía.',
+          how:['Adaptación del tamaño y presentación de materiales','Reducción de estímulos','Recursos táctiles','Verbalización de información visual'],
+          evolution:'Mayor autonomía para acceder a las actividades y materiales.' },
+        { id:'valeria', name:'Valeria', age:8, grade:'3º de Primaria', category:'sensorial', need:'Discapacidad motora',
+          summary:'Las dificultades motrices afectan a la escritura y la manipulación.',
+          observed:'Las dificultades motrices interfieren especialmente en la escritura y la manipulación de materiales.',
+          goal:'Que pueda demostrar lo que sabe sin que la motricidad sea una barrera.',
+          focus:'Acceso al currículo y formas alternativas de participación.',
+          how:['Adaptaciones de acceso','Reducción de copia','Herramientas digitales','Teclado','Diferentes formas de demostrar los aprendizajes'],
+          evolution:'Mayor participación y posibilidad de demostrar sus conocimientos sin que las dificultades motrices sean una barrera.' },
+        { id:'alejandro', name:'Alejandro', age:9, grade:'4º de Primaria', category:'lectoescritura', need:'Comprensión lectora',
+          summary:'Lectura fluida, pero con dificultades para comprender e inferir.',
+          observed:'Lectura suficientemente fluida, pero con dificultades para comprender, seleccionar información y realizar inferencias.',
+          goal:'Que comprenda de verdad lo que lee, más allá de decodificar bien.',
+          focus:'Comprensión lectora e inferencia.',
+          how:['Predicciones','Identificación de palabras clave','Preguntas literales e inferenciales','Organizadores gráficos','Pequeños resúmenes'],
+          evolution:'Mejora en la identificación de ideas principales y en la comprensión global de los textos.' },
+        { id:'emma', name:'Emma', age:8, grade:'3º de Primaria', category:'matematicas', need:'Razonamiento lógico-matemático',
+          summary:'Valor posicional, cálculo y resolución de problemas.',
+          observed:'Dificultades relacionadas con el valor posicional, el cálculo y la resolución de problemas.',
+          goal:'Ganar seguridad con los números y entender lo que hace, no solo memorizarlo.',
+          focus:'Comprensión numérica y resolución de problemas.',
+          how:['Bloques base 10','Recta numérica','Material manipulativo','Resolución de problemas mediante pasos visuales'],
+          evolution:'Transición progresiva desde la manipulación hacia la representación gráfica y simbólica.' },
+        { id:'adrian', name:'Adrián', age:7, grade:'2º de Primaria', category:'social', need:'Habilidades sociales',
+          summary:'Iniciar interacciones, respetar turnos y gestionar conflictos.',
+          observed:'Dificultades para iniciar interacciones, respetar turnos y gestionar pequeños conflictos.',
+          goal:'Que gane herramientas para relacionarse con sus iguales con más seguridad.',
+          focus:'Interacción social y resolución de conflictos.',
+          how:['Role-playing','Historias sociales','Juegos cooperativos','Enseñanza explícita de habilidades sociales'],
+          evolution:'Incremento de las interacciones positivas y de la participación con sus iguales.' },
+        { id:'claudia', name:'Claudia', age:8, grade:'3º de Primaria', category:'social', need:'Regulación emocional',
+          summary:'Frustración y abandono ante tareas que percibe como difíciles.',
+          observed:'Presenta frustración y abandono ante determinadas tareas que percibe como difíciles.',
+          goal:'Que identifique lo que siente y pida ayuda antes de abandonar la tarea.',
+          focus:'Identificación emocional y autorregulación.',
+          how:['Identificación de emociones','Escala visual','Estrategias de autorregulación','Espacio de calma','Aprendizaje de petición de ayuda'],
+          evolution:'Comienza a identificar las situaciones de frustración y a solicitar ayuda antes de abandonar la actividad.' },
+        { id:'samuel', name:'Samuel', age:6, grade:'1º de Primaria', category:'autonomia', need:'Autonomía',
+          summary:'Necesita apoyo del adulto para organizarse y comenzar las tareas.',
+          observed:'Necesita frecuentemente la intervención del adulto para preparar materiales, organizarse y comenzar las actividades.',
+          goal:'Que gane independencia en sus rutinas del día a día.',
+          focus:'Organización personal y autonomía en las rutinas.',
+          how:['Secuencias visuales','Checklist','Retirada progresiva de ayudas'],
+          evolution:'Realización autónoma de un número creciente de rutinas.' },
+        { id:'olivia', name:'Olivia', age:10, grade:'5º de Primaria', category:'altas-capacidades', need:'Altas capacidades',
+          summary:'Termina rápido y puede desmotivarse con tareas repetitivas.',
+          observed:'Finaliza rápidamente determinadas actividades y puede presentar desmotivación ante tareas excesivamente repetitivas.',
+          goal:'Que mantenga la motivación con retos que la hagan profundizar de verdad.',
+          focus:'Enriquecimiento y profundización de los aprendizajes.',
+          how:['Enriquecimiento curricular','Retos abiertos','Investigación','Resolución creativa de problemas','Pequeños proyectos'],
+          evolution:'Mayor implicación, motivación y profundización en los aprendizajes.' }
+      ];
+
+      var FILTROS = [
+        { value:'all', label:'Todos' },
+        { value:'lectoescritura', label:'Lectoescritura' },
+        { value:'lenguaje', label:'Lenguaje y comunicación' },
+        { value:'atencion', label:'Atención y funciones ejecutivas' },
+        { value:'tea', label:'TEA' },
+        { value:'desarrollo', label:'Desarrollo' },
+        { value:'matematicas', label:'Matemáticas' },
+        { value:'autonomia', label:'Autonomía' },
+        { value:'social', label:'Habilidades sociales y regulación emocional' },
+        { value:'sensorial', label:'Discapacidad sensorial/motora' },
+        { value:'altas-capacidades', label:'Altas capacidades' }
+      ];
+
+      var grid = document.getElementById('casosGrid');
+      var filtrosEl = document.getElementById('casosFiltros');
+      if (!grid || !filtrosEl) return;
+
+      var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+      var activeFilter = 'all';
+      var lastFocused = null;
+
+      function renderFiltros(){
+        filtrosEl.innerHTML = FILTROS.map(function(f){
+          var active = f.value === activeFilter;
+          return '<button type="button" class="caso-filtro" data-value="' + f.value + '" aria-pressed="' + active + '" style="flex:none;white-space:nowrap;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;border:1.5px solid ' + (active ? 'var(--accent)' : 'var(--border)') + ';background:' + (active ? 'var(--accent)' : 'var(--surface)') + ';color:' + (active ? 'var(--bg)' : 'var(--text)') + ';">' + esc(f.label) + '</button>';
+        }).join('');
+        Array.prototype.forEach.call(filtrosEl.querySelectorAll('.caso-filtro'), function(btn){
+          btn.addEventListener('click', function(){
+            activeFilter = btn.dataset.value;
+            renderFiltros();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid(){
+        var list = activeFilter === 'all' ? CASOS : CASOS.filter(function(c){ return c.category === activeFilter; });
+        grid.innerHTML = list.map(function(c){
+          return '<article class="card" style="padding:24px;display:flex;flex-direction:column;">' +
+            '<span class="badge" style="align-self:flex-start;margin-bottom:14px;">' + esc(c.need) + '</span>' +
+            '<h3 style="font-size:19px;margin-bottom:4px;">' + esc(c.name) + '</h3>' +
+            '<span class="mono" style="font-size:10.5px;color:var(--text-muted);display:block;margin-bottom:12px;">' + c.age + ' años · ' + esc(c.grade) + '</span>' +
+            '<p style="font-size:13.5px;line-height:1.55;color:var(--text-muted);margin:0 0 18px;flex:1;">' + esc(c.summary) + '</p>' +
+            '<button type="button" class="caso-abrir" data-id="' + c.id + '" aria-haspopup="dialog" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;cursor:pointer;font-weight:700;font-size:13.5px;color:var(--accent);">Ver intervención →</button>' +
+          '</article>';
+        }).join('');
+        Array.prototype.forEach.call(grid.querySelectorAll('.caso-abrir'), function(btn){
+          btn.addEventListener('click', function(){ lastFocused = btn; openModal(btn.dataset.id); });
+        });
+      }
+
+      var overlay = document.createElement('div');
+      overlay.id = 'casoModalOverlay';
+      overlay.style.cssText = 'display:none;position:fixed;inset:0;z-index:50;background:rgba(23,48,39,.55);backdrop-filter:blur(2px);padding:24px;overflow-y:auto;';
+      overlay.innerHTML =
+        '<div id="casoModalPanel" role="dialog" aria-modal="true" aria-labelledby="casoModalTitle" tabindex="-1" class="card" style="max-width:600px;margin:32px auto;padding:34px;position:relative;">' +
+          '<button type="button" id="casoModalClose" aria-label="Cerrar" style="position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);cursor:pointer;color:var(--text);font-size:16px;line-height:1;">✕</button>' +
+          '<span class="badge" id="casoModalNeed" style="margin-bottom:16px;"></span>' +
+          '<h3 id="casoModalTitle" style="font-size:26px;margin-bottom:4px;"></h3>' +
+          '<span class="mono" id="casoModalMeta" style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:24px;"></span>' +
+          '<div id="casoModalBody"></div>' +
+          '<div style="margin-top:28px;padding-top:22px;border-top:1px solid var(--border);">' +
+            '<p style="font-size:14px;color:var(--text-muted);margin:0 0 10px;">¿Tu hijo/a presenta necesidades similares?</p>' +
+            '<a href="#contacto" id="casoModalCta" class="btn btn-primary">Hablemos de tu caso</a>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(overlay);
+      var panel = document.getElementById('casoModalPanel');
+
+      function sectionHtml(label, content){
+        return '<div style="margin-bottom:18px;">' +
+          '<div class="mono" style="font-size:10px;color:var(--accent);font-weight:700;margin-bottom:6px;">' + esc(label) + '</div>' +
+          content +
+        '</div>';
+      }
+
+      function openModal(id){
+        var matches = CASOS.filter(function(x){ return x.id === id; });
+        var c = matches[0];
+        if (!c) return;
+        document.getElementById('casoModalNeed').textContent = c.need;
+        document.getElementById('casoModalTitle').textContent = c.name;
+        document.getElementById('casoModalMeta').textContent = c.age + ' años · ' + c.grade;
+        var howList = '<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;">' + c.how.map(function(h){ return '<li style="font-size:14.5px;line-height:1.55;color:var(--text);">' + esc(h) + '</li>'; }).join('') + '</ul>';
+        document.getElementById('casoModalBody').innerHTML =
+          sectionHtml('Qué observamos', '<p style="font-size:14.5px;line-height:1.6;color:var(--text);margin:0;">' + esc(c.observed) + '</p>') +
+          sectionHtml('Objetivo', '<p style="font-size:14.5px;line-height:1.6;color:var(--text);margin:0;">' + esc(c.goal) + '</p>') +
+          sectionHtml('Qué trabajamos', '<p style="font-size:14.5px;line-height:1.6;color:var(--text);margin:0;">' + esc(c.focus) + '</p>') +
+          sectionHtml('Cómo lo trabajamos', howList) +
+          sectionHtml('Evolución observada', '<p style="font-size:14.5px;line-height:1.6;color:var(--text);margin:0;">' + esc(c.evolution) + '</p>');
+        overlay.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        panel.focus();
+        document.addEventListener('keydown', onKeydown);
+      }
+
+      function closeModal(){
+        overlay.style.display = 'none';
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', onKeydown);
+        if (lastFocused) lastFocused.focus();
+      }
+
+      function onKeydown(e){
+        if (e.key === 'Escape') closeModal();
+      }
+
+      document.getElementById('casoModalClose').addEventListener('click', closeModal);
+      overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
+      document.getElementById('casoModalCta').addEventListener('click', function(){ closeModal(); });
+
+      renderFiltros();
+      renderGrid();
+    })();
+    (function(){
+      fetch('/api/me').then(function(r){ return r.json(); }).then(function(me){
+        if (!me || !me.loggedIn) return;
+        var link = document.getElementById('accederLink');
+        var icon = document.getElementById('accederIcon');
+        var label = document.getElementById('accederLabel');
+        if (!link) return;
+        icon.innerHTML = '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#3fbf6f;margin-right:2px;"></span>';
+        label.textContent = 'Tu área';
+        link.title = 'Sesión iniciada';
+      }).catch(function(){});
+    })();
+  </script>
+
+  <footer style="padding:48px 0;border-top:1px solid var(--border);">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:30px;height:30px;border-radius:9px;background:var(--surface-strong);display:flex;align-items:center;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 19V7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="var(--highlight)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <span style="font-family:'Fraunces',serif;font-size:18px;">Aula Única</span>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin:0;">Educación inclusiva, un discente a la vez.</p>
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+        <a href="https://wa.me/34650137656?text=Hola%20Raquel%2C%20me%20gustar%C3%ADa%20saber%20m%C3%A1s" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--text);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 9c0 4 2.5 6.5 6.5 6.5.6 0 1-.5.9-1.1l-.3-1.4a.9.9 0 0 0-.9-.7l-1.5.2a5 5 0 0 1-2.7-2.7l.2-1.5a.9.9 0 0 0-.7-.9L8.6 7.1c-.6 0-1 .4-1 1Z" fill="var(--accent)"/></svg>
+          WhatsApp
+        </a>
+        <a href="mailto:raquelgonzalez@aulaunica.es" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--text);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/><path d="m4.5 6.5 7.5 6 7.5-6" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          raquelgonzalez@aulaunica.es
+        </a>
+        <p class="mono" style="font-size:11px;color:var(--text-muted);margin:0;">© 2026 · Aula Única</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/34650137656?text=Hola%20Raquel%2C%20me%20gustar%C3%ADa%20saber%20m%C3%A1s" aria-label="Escribir por WhatsApp a Raquel"
+     style="position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));right:calc(24px + env(safe-area-inset-right));z-index:30;display:flex;align-items:center;gap:9px;
+     background:var(--surface-strong);color:var(--text-on-strong);padding:15px 20px 15px 16px;border-radius:999px;
+     box-shadow:0 14px 32px -8px var(--shadow);font-size:14px;font-weight:700;">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="var(--highlight)" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 9c0 4 2.5 6.5 6.5 6.5.6 0 1-.5.9-1.1l-.3-1.4a.9.9 0 0 0-.9-.7l-1.5.2a5 5 0 0 1-2.7-2.7l.2-1.5a.9.9 0 0 0-.7-.9L8.6 7.1c-.6 0-1 .4-1 1Z" fill="var(--highlight)"/></svg>
+    Escríbeme
+  </a>
+
+</div>
+</body></html>
