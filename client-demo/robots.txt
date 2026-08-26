@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /adapta-aula.html
-Disallow: /area-cliente.html
-Disallow: /api/
-
-Sitemap: https://aulaunica.com/sitemap.xml
